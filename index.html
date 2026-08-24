@@ -1,0 +1,3085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DevFlow - Developer Productivity Dashboard</title>
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f5f7fb;
+    color:#182235;
+}
+
+button,
+input,
+select,
+textarea{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+/* =========================================================
+   APP
+========================================================= */
+
+.app{
+    min-height:100vh;
+    display:flex;
+}
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar{
+    width:250px;
+    min-height:100vh;
+    background:white;
+    border-right:1px solid #e7eaf0;
+    padding:28px 18px;
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    display:flex;
+    flex-direction:column;
+    z-index:100;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:0 10px 35px;
+}
+
+.logo-box{
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    background:linear-gradient(135deg,#14a8c8,#5269e8);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+    font-size:20px;
+}
+
+.logo h2{
+    font-size:18px;
+}
+
+.logo p{
+    color:#929aaa;
+    font-size:10px;
+    margin-top:3px;
+}
+
+.navigation{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+
+.nav-btn{
+    width:100%;
+    padding:13px 14px;
+    border:none;
+    background:transparent;
+    border-radius:10px;
+    color:#737d90;
+    text-align:left;
+    font-size:12px;
+    font-weight:600;
+    transition:.2s;
+}
+
+.nav-btn:hover{
+    background:#f0f6ff;
+    color:#3176cf;
+}
+
+.nav-btn.active{
+    background:#edf6ff;
+    color:#2875cf;
+}
+
+.focus-card{
+    margin-top:auto;
+    padding:17px;
+    border:1px solid #e2e9f5;
+    border-radius:15px;
+    background:linear-gradient(145deg,#f0f8ff,#f7f2ff);
+}
+
+.focus-icon{
+    width:36px;
+    height:36px;
+    background:white;
+    border-radius:9px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:12px;
+}
+
+.focus-card h3{
+    font-size:13px;
+    margin-bottom:7px;
+}
+
+.focus-card p{
+    font-size:10px;
+    line-height:1.5;
+    color:#7d8798;
+    margin-bottom:12px;
+}
+
+.focus-card button{
+    width:100%;
+    border:none;
+    background:white;
+    color:#3475ce;
+    border-radius:8px;
+    padding:9px;
+    font-size:10px;
+    font-weight:bold;
+}
+
+.settings{
+    border:none;
+    background:transparent;
+    text-align:left;
+    color:#7d8798;
+    padding:18px 12px 0;
+    font-size:11px;
+}
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.main{
+    width:calc(100% - 250px);
+    margin-left:250px;
+    padding:28px 34px;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.date{
+    color:#9ba3b2;
+    font-size:9px;
+    font-weight:bold;
+    letter-spacing:2px;
+    margin-bottom:6px;
+}
+
+.header h1{
+    font-size:23px;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.search{
+    width:230px;
+    height:38px;
+    background:white;
+    border:1px solid #e1e5ec;
+    border-radius:9px;
+    display:flex;
+    align-items:center;
+    padding:0 12px;
+    gap:8px;
+}
+
+.search input{
+    border:none;
+    outline:none;
+    width:100%;
+    font-size:11px;
+}
+
+.notification{
+    width:38px;
+    height:38px;
+    background:white;
+    border:1px solid #e1e5ec;
+    border-radius:9px;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.avatar{
+    width:37px;
+    height:37px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#4d70e9,#35b4ca);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:10px;
+    font-weight:bold;
+}
+
+.profile strong{
+    display:block;
+    font-size:10px;
+}
+
+.profile small{
+    color:#9ca4b3;
+    font-size:9px;
+}
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.page{
+    display:none;
+}
+
+.page.active-page{
+    display:block;
+}
+
+/* =========================================================
+   WELCOME
+========================================================= */
+
+.welcome{
+    margin:38px 0 21px;
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+}
+
+.welcome h2{
+    font-size:20px;
+    margin-bottom:6px;
+}
+
+.welcome p{
+    color:#8992a3;
+    font-size:11px;
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.primary-btn{
+    border:none;
+    border-radius:9px;
+    background:#3378d3;
+    color:white;
+    padding:11px 17px;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.primary-btn:hover{
+    background:#2868bf;
+}
+
+.secondary-btn{
+    border:1px solid #dfe5ee;
+    background:white;
+    color:#4770a7;
+    padding:10px 15px;
+    border-radius:8px;
+    font-size:10px;
+}
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.card{
+    background:white;
+    border:1px solid #e8ebf1;
+    border-radius:13px;
+    padding:18px;
+}
+
+.card-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.card-header h3{
+    font-size:13px;
+}
+
+.card-header p{
+    margin-top:4px;
+    color:#9ba3b2;
+    font-size:9px;
+}
+
+/* =========================================================
+   STATISTICS
+========================================================= */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+}
+
+.stat{
+    background:white;
+    border:1px solid #e8ebf1;
+    border-radius:13px;
+    padding:16px;
+    display:flex;
+    align-items:center;
+    gap:13px;
+}
+
+.stat-icon{
+    width:40px;
+    height:40px;
+    border-radius:10px;
+    background:#f0f7ff;
+    color:#397bd2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+}
+
+.stat p{
+    color:#8e97a8;
+    font-size:9px;
+    margin-bottom:3px;
+}
+
+.stat h2{
+    font-size:20px;
+}
+
+.stat span{
+    display:block;
+    color:#59ad84;
+    font-size:8px;
+    margin-top:4px;
+}
+
+/* =========================================================
+   TWO COLUMNS
+========================================================= */
+
+.two-columns{
+    display:grid;
+    grid-template-columns:1.45fr .9fr;
+    gap:14px;
+    margin-top:14px;
+}
+
+/* =========================================================
+   PROJECT CARDS
+========================================================= */
+
+.projects{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-top:16px;
+}
+
+.project{
+    border:1px solid #edf0f4;
+    border-radius:11px;
+    padding:13px;
+}
+
+.project-top{
+    display:flex;
+    gap:9px;
+}
+
+.project-icon{
+    width:32px;
+    height:32px;
+    min-width:32px;
+    background:linear-gradient(135deg,#4383dc,#56b4c8);
+    color:white;
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    font-size:11px;
+}
+
+.project-info{
+    flex:1;
+}
+
+.project-info strong{
+    font-size:10px;
+}
+
+.project-info p{
+    color:#969eae;
+    font-size:8px;
+    line-height:1.45;
+    margin-top:4px;
+}
+
+.project-details{
+    display:flex;
+    justify-content:space-between;
+    margin-top:15px;
+    color:#929aab;
+    font-size:8px;
+}
+
+.progress{
+    height:5px;
+    background:#edf0f5;
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:7px;
+}
+
+.progress div{
+    height:100%;
+    background:linear-gradient(90deg,#2eaac4,#5075df);
+    border-radius:10px;
+}
+
+.project-bottom{
+    display:flex;
+    justify-content:space-between;
+    margin-top:8px;
+    color:#929aab;
+    font-size:8px;
+}
+
+.green{
+    color:#54a982;
+    font-weight:bold;
+}
+
+/* =========================================================
+   CHART
+========================================================= */
+
+.percentage{
+    color:#3478d1;
+    font-size:20px;
+}
+
+.chart{
+    height:145px;
+    display:flex;
+    align-items:end;
+    justify-content:space-around;
+    margin-top:17px;
+    border-bottom:1px solid #edf0f4;
+}
+
+.bar-container{
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:end;
+    align-items:center;
+    gap:7px;
+}
+
+.bar-background{
+    height:112px;
+    width:8px;
+    background:#f0f3f7;
+    border-radius:10px;
+    display:flex;
+    align-items:end;
+    overflow:hidden;
+}
+
+.bar{
+    width:100%;
+    background:linear-gradient(#5e80e6,#43b0c7);
+    border-radius:10px;
+}
+
+.bar-container span{
+    color:#9aa2b2;
+    font-size:8px;
+}
+
+.progress-info{
+    display:flex;
+    justify-content:space-between;
+    margin-top:13px;
+    color:#9099aa;
+    font-size:9px;
+}
+
+/* =========================================================
+   TASKS
+========================================================= */
+
+.tasks-card{
+    margin-top:14px;
+}
+
+.filters{
+    display:flex;
+    gap:4px;
+    background:#f5f7fa;
+    padding:3px;
+    border-radius:8px;
+}
+
+.filter{
+    border:none;
+    background:transparent;
+    padding:7px 10px;
+    border-radius:6px;
+    color:#8d96a7;
+    font-size:9px;
+    font-weight:bold;
+}
+
+.filter.active{
+    background:white;
+    color:#3475cd;
+}
+
+.tasks{
+    margin-top:14px;
+}
+
+.task{
+    display:grid;
+    grid-template-columns:
+        30px
+        1.8fr
+        1.3fr
+        .7fr
+        .7fr
+        .9fr;
+    gap:8px;
+    align-items:center;
+    padding:12px 7px;
+    border-top:1px solid #f0f2f5;
+}
+
+.checkbox{
+    width:17px;
+    height:17px;
+    border-radius:5px;
+    border:1px solid #ccd2dc;
+    background:white;
+    color:white;
+}
+
+.checkbox.checked{
+    background:#4e80d9;
+    border-color:#4e80d9;
+}
+
+.task-name strong{
+    font-size:10px;
+}
+
+.completed{
+    color:#9aa2b0;
+    text-decoration:line-through;
+}
+
+.task-project,
+.task-due{
+    color:#7f899b;
+    font-size:9px;
+}
+
+.priority,
+.status{
+    width:max-content;
+    padding:4px 7px;
+    border-radius:20px;
+    font-size:8px;
+    font-weight:bold;
+}
+
+.high{
+    color:#c04e5d;
+    background:#fff0f2;
+}
+
+.medium{
+    color:#bd861e;
+    background:#fff8e7;
+}
+
+.low{
+    color:#4f8d71;
+    background:#edf9f3;
+}
+
+.done{
+    color:#4e9875;
+    background:#edf9f3;
+}
+
+.pending{
+    color:#5e7fb7;
+    background:#edf4ff;
+}
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.page-heading{
+    margin:35px 0 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.page-heading h2{
+    font-size:22px;
+}
+
+.page-heading p{
+    color:#8b94a6;
+    font-size:11px;
+    margin-top:5px;
+}
+
+/* =========================================================
+   MY TASKS PAGE
+========================================================= */
+
+.task-toolbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.task-search{
+    flex:1;
+    max-width:400px;
+    height:40px;
+    border:1px solid #e0e5ec;
+    border-radius:9px;
+    padding:0 13px;
+    outline:none;
+}
+
+.task-table{
+    background:white;
+    border:1px solid #e8ebf1;
+    border-radius:13px;
+    overflow:hidden;
+}
+
+.task-row{
+    display:grid;
+    grid-template-columns:30px 2fr 1fr .7fr .8fr 80px;
+    align-items:center;
+    gap:10px;
+    padding:14px 18px;
+    border-top:1px solid #f0f2f5;
+}
+
+.task-row:first-child{
+    border-top:none;
+}
+
+.task-title{
+    font-size:11px;
+    font-weight:bold;
+}
+
+.task-sub{
+    color:#929aaa;
+    font-size:8px;
+    margin-top:4px;
+}
+
+.delete-btn{
+    border:none;
+    background:#fff0f2;
+    color:#c04e5d;
+    border-radius:7px;
+    padding:6px 9px;
+    font-size:9px;
+}
+
+/* =========================================================
+   PROJECTS PAGE
+========================================================= */
+
+.project-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.big-project{
+    background:white;
+    border:1px solid #e8ebf1;
+    border-radius:13px;
+    padding:20px;
+}
+
+.big-project-icon{
+    width:44px;
+    height:44px;
+    border-radius:12px;
+    background:linear-gradient(135deg,#4383dc,#56b4c8);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.big-project h3{
+    font-size:14px;
+}
+
+.big-project p{
+    color:#8c95a6;
+    font-size:10px;
+    line-height:1.5;
+    margin:8px 0 18px;
+}
+
+.project-meta{
+    display:flex;
+    justify-content:space-between;
+    color:#8993a5;
+    font-size:9px;
+}
+
+/* =========================================================
+   CALENDAR
+========================================================= */
+
+.calendar-card{
+    background:white;
+    border:1px solid #e8ebf1;
+    border-radius:13px;
+    padding:20px;
+}
+
+.calendar-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.calendar-header h3{
+    font-size:16px;
+}
+
+.calendar-buttons button{
+    border:1px solid #e1e5ec;
+    background:white;
+    border-radius:7px;
+    padding:7px 10px;
+    margin-left:4px;
+}
+
+.calendar-grid{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:6px;
+}
+
+.day-name{
+    text-align:center;
+    color:#929aaa;
+    font-size:9px;
+    font-weight:bold;
+    padding:8px;
+}
+
+.calendar-day{
+    min-height:85px;
+    border:1px solid #edf0f4;
+    border-radius:8px;
+    padding:8px;
+    font-size:10px;
+}
+
+.calendar-day:hover{
+    background:#f7faff;
+}
+
+.calendar-day.today{
+    border:2px solid #4d7fe0;
+}
+
+.day-number{
+    font-weight:bold;
+}
+
+.event{
+    margin-top:8px;
+    padding:4px;
+    border-radius:5px;
+    background:#edf5ff;
+    color:#4774b7;
+    font-size:8px;
+}
+
+/* =========================================================
+   FOCUS MODAL
+========================================================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(20,30,50,.45);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.modal-box{
+    width:400px;
+    max-width:90%;
+    background:white;
+    border-radius:16px;
+    padding:25px;
+}
+
+.modal-box h2{
+    font-size:18px;
+    margin-bottom:15px;
+}
+
+.modal-box input,
+.modal-box select{
+    width:100%;
+    height:40px;
+    border:1px solid #dfe4eb;
+    border-radius:8px;
+    padding:0 10px;
+    margin-bottom:12px;
+    outline:none;
+}
+
+.modal-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:8px;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer{
+    display:flex;
+    justify-content:space-between;
+    color:#a0a7b4;
+    font-size:8px;
+    padding:25px 2px 5px;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1100px){
+
+    .sidebar{
+        width:210px;
+    }
+
+    .main{
+        width:calc(100% - 210px);
+        margin-left:210px;
+        padding:24px;
+    }
+
+    .projects,
+    .project-grid{
+        grid-template-columns:1fr;
+    }
+
+    .two-columns{
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:800px){
+
+    .app{
+        display:block;
+    }
+
+    .sidebar{
+        position:static;
+        width:100%;
+        min-height:auto;
+        border-right:none;
+        border-bottom:1px solid #e7eaf0;
+        padding:14px;
+    }
+
+    .logo{
+        padding-bottom:14px;
+    }
+
+    .navigation{
+        display:grid;
+        grid-template-columns:repeat(4,1fr);
+    }
+
+    .nav-btn{
+        text-align:center;
+        padding:9px 5px;
+        font-size:9px;
+    }
+
+    .focus-card,
+    .settings{
+        display:none;
+    }
+
+    .main{
+        width:100%;
+        margin-left:0;
+        padding:20px 14px;
+    }
+
+    .header{
+        align-items:flex-start;
+    }
+
+    .header-right{
+        flex-wrap:wrap;
+    }
+
+    .task-row{
+        min-width:700px;
+    }
+
+    .task-table{
+        overflow-x:auto;
+    }
+}
+
+@media(max-width:520px){
+
+    .header{
+        flex-direction:column;
+    }
+
+    .header-right{
+        width:100%;
+    }
+
+    .search{
+        width:100%;
+    }
+
+    .profile strong,
+    .profile small{
+        display:none;
+    }
+
+    .welcome{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+    .primary-btn{
+        width:100%;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .calendar-day{
+        min-height:55px;
+        padding:5px;
+    }
+
+    .event{
+        display:none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-box">D</div>
+
+        <div>
+            <h2>DevFlow</h2>
+            <p>Productivity</p>
+        </div>
+
+    </div>
+
+
+    <nav class="navigation">
+
+        <button class="nav-btn active"
+                onclick="showPage('dashboard',this)">
+            ▦ Dashboard
+        </button>
+
+        <button class="nav-btn"
+                onclick="showPage('tasks',this)">
+            ✓ My Tasks
+        </button>
+
+        <button class="nav-btn"
+                onclick="showPage('projects',this)">
+            ▤ Projects
+        </button>
+
+        <button class="nav-btn"
+                onclick="showPage('calendar',this)">
+            ◷ Calendar
+        </button>
+
+    </nav>
+
+
+    <div class="focus-card">
+
+        <div class="focus-icon">⚡</div>
+
+        <h3>Focus mode</h3>
+
+        <p>
+            Stay focused and finish your priority tasks.
+        </p>
+
+        <button onclick="startFocus()">
+            Start focus
+        </button>
+
+    </div>
+
+
+    <button class="settings"
+            onclick="showSettings()">
+        ⚙ Settings
+    </button>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div>
+
+        <p class="date">
+            MONDAY, AUGUST 24
+        </p>
+
+        <h1 id="pageTitle">
+            Dashboard
+        </h1>
+
+    </div>
+
+
+    <div class="header-right">
+
+        <div class="search">
+
+            🔍
+
+            <input
+                id="globalSearch"
+                type="text"
+                placeholder="Search tasks..."
+                oninput="globalSearch()">
+
+        </div>
+
+
+        <button class="notification"
+                onclick="showNotification()">
+            🔔
+        </button>
+
+
+        <div class="profile">
+
+            <div class="avatar">
+                NA
+            </div>
+
+            <div>
+
+                <strong>Nayana</strong>
+
+                <small>
+                    Developer
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     DASHBOARD PAGE
+===================================================== -->
+
+<section id="dashboard" class="page active-page">
+
+    <div class="welcome">
+
+        <div>
+
+            <h2>
+                Good morning, Nayana 👋
+            </h2>
+
+            <p>
+                Here's what's happening with your work today.
+            </p>
+
+        </div>
+
+        <button class="primary-btn"
+                onclick="openTaskModal()">
+            + New task
+        </button>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <section class="stats">
+
+        <div class="stat">
+
+            <div class="stat-icon">✓</div>
+
+            <div>
+
+                <p>Total tasks</p>
+
+                <h2 id="totalTasks">5</h2>
+
+                <span>
+                    +12% this week
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">◉</div>
+
+            <div>
+
+                <p>Completed</p>
+
+                <h2 id="completedTasks">2</h2>
+
+                <span>
+                    Great progress!
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">◒</div>
+
+            <div>
+
+                <p>In progress</p>
+
+                <h2 id="pendingTasks">3</h2>
+
+                <span>
+                    Keep going
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">▣</div>
+
+            <div>
+
+                <p>Active projects</p>
+
+                <h2>3</h2>
+
+                <span>
+                    2 due this month
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECTS + CHART -->
+
+    <section class="two-columns">
+
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h3>
+                        Projects
+                    </h3>
+
+                    <p>
+                        Track your active work
+                    </p>
+
+                </div>
+
+                <button class="secondary-btn"
+                        onclick="showPage('projects',document.querySelectorAll('.nav-btn')[2])">
+                    View all →
+                </button>
+
+            </div>
+
+
+            <div class="projects">
+
+                <div class="project">
+
+                    <div class="project-top">
+
+                        <div class="project-icon">
+                            P
+                        </div>
+
+                        <div class="project-info">
+
+                            <strong>
+                                Portfolio Website
+                            </strong>
+
+                            <p>
+                                Personal portfolio redesign and accessibility improvements.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="project-details">
+
+                        <span>
+                            6/8 tasks
+                        </span>
+
+                        <span>
+                            Due Sep 02
+                        </span>
+
+                    </div>
+
+
+                    <div class="progress">
+
+                        <div style="width:82%"></div>
+
+                    </div>
+
+
+                    <div class="project-bottom">
+
+                        <span>
+                            82% complete
+                        </span>
+
+                        <span class="green">
+                            On track
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="project">
+
+                    <div class="project-top">
+
+                        <div class="project-icon">
+                            M
+                        </div>
+
+                        <div class="project-info">
+
+                            <strong>
+                                Mobile Banking UI
+                            </strong>
+
+                            <p>
+                                Responsive dashboard for mobile banking experience.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="project-details">
+
+                        <span>
+                            7/11 tasks
+                        </span>
+
+                        <span>
+                            Due Sep 08
+                        </span>
+
+                    </div>
+
+
+                    <div class="progress">
+
+                        <div style="width:64%"></div>
+
+                    </div>
+
+
+                    <div class="project-bottom">
+
+                        <span>
+                            64% complete
+                        </span>
+
+                        <span class="green">
+                            In progress
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="project">
+
+                    <div class="project-top">
+
+                        <div class="project-icon">
+                            A
+                        </div>
+
+                        <div class="project-info">
+
+                            <strong>
+                                API Documentation
+                            </strong>
+
+                            <p>
+                                Clean developer documentation for REST API.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="project-details">
+
+                        <span>
+                            4/9 tasks
+                        </span>
+
+                        <span>
+                            Due Sep 14
+                        </span>
+
+                    </div>
+
+
+                    <div class="progress">
+
+                        <div style="width:45%"></div>
+
+                    </div>
+
+
+                    <div class="project-bottom">
+
+                        <span>
+                            45% complete
+                        </span>
+
+                        <span class="green">
+                            In progress
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- WEEKLY PROGRESS -->
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h3>
+                        Weekly progress
+                    </h3>
+
+                    <p>
+                        Task completion
+                    </p>
+
+                </div>
+
+                <strong class="percentage">
+                    68%
+                </strong>
+
+            </div>
+
+
+            <div class="chart">
+
+                <div class="bar-container">
+                    <div class="bar-background">
+                        <div class="bar" style="height:45%"></div>
+                    </div>
+                    <span>M</span>
+                </div>
+
+                <div class="bar-container">
+                    <div class="bar-background">
+                        <div class="bar" style="height:62%"></div>
+                    </div>
+                    <span>T</span>
+                </div>
+
+                <div class="bar-container">
+                    <div class="bar-background">
+                        <div class="bar" style="height:50%"></div>
+                    </div>
+                    <span>W</span>
+                </div>
+
+                <div class="bar-container">
+                    <div class="bar-background">
+                        <div class="bar" style="height:78%"></div>
+                    </div>
+                    <span>T</span>
+                </div>
+
+                <div class="bar-container">
+                    <div class="bar-background">
+                        <div class="bar" style="height:58%"></div>
+                    </div>
+                    <span>F</span>
+                </div>
+
+                <div class="bar-container">
+                    <div class="bar-background">
+                        <div class="bar" style="height:84%"></div>
+                    </div>
+                    <span>S</span>
+                </div>
+
+                <div class="bar-container">
+                    <div class="bar-background">
+                        <div class="bar" style="height:68%"></div>
+                    </div>
+                    <span>S</span>
+                </div>
+
+            </div>
+
+
+            <div class="progress-info">
+
+                <span>
+                    Completed this week
+                </span>
+
+                <strong>
+                    24 tasks
+                </strong>
+
+            </div>
+
+
+            <div class="progress-info">
+
+                <span>
+                    Compared with last week
+                </span>
+
+                <strong class="green">
+                    +18%
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DASHBOARD TASKS -->
+
+    <section class="card tasks-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h3>
+                    My tasks
+                </h3>
+
+                <p>
+                    Stay on top of your priorities
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="tasks" id="dashboardTasks">
+
+            <!-- JS WILL LOAD TASKS -->
+
+        </div>
+
+    </section>
+
+</section>
+
+
+<!-- =====================================================
+     MY TASKS PAGE
+===================================================== -->
+
+<section id="tasks" class="page">
+
+    <div class="page-heading">
+
+        <div>
+
+            <h2>
+                My Tasks
+            </h2>
+
+            <p>
+                Manage all your development tasks in one place.
+            </p>
+
+        </div>
+
+        <button class="primary-btn"
+                onclick="openTaskModal()">
+            + Add Task
+        </button>
+
+    </div>
+
+
+    <div class="task-toolbar">
+
+        <input
+            class="task-search"
+            id="taskSearch"
+            placeholder="Search your tasks..."
+            oninput="renderTasks()">
+
+
+        <div class="filters">
+
+            <button class="filter active"
+                    onclick="setFilter('all',this)">
+                All
+            </button>
+
+            <button class="filter"
+                    onclick="setFilter('pending',this)">
+                Pending
+            </button>
+
+            <button class="filter"
+                    onclick="setFilter('completed',this)">
+                Completed
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="task-table">
+
+        <div id="fullTaskList"></div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PROJECTS PAGE
+===================================================== -->
+
+<section id="projects" class="page">
+
+    <div class="page-heading">
+
+        <div>
+
+            <h2>
+                Projects
+            </h2>
+
+            <p>
+                Organize and monitor your development projects.
+            </p>
+
+        </div>
+
+        <button class="primary-btn"
+                onclick="addProject()">
+            + New Project
+        </button>
+
+    </div>
+
+
+    <div class="project-grid">
+
+
+        <div class="big-project">
+
+            <div class="big-project-icon">
+                P
+            </div>
+
+            <h3>
+                Portfolio Website
+            </h3>
+
+            <p>
+                Personal portfolio redesign with modern UI,
+                responsive layouts and accessibility improvements.
+            </p>
+
+            <div class="project-meta">
+
+                <span>
+                    6 / 8 Tasks
+                </span>
+
+                <span>
+                    Sep 02
+                </span>
+
+            </div>
+
+            <div class="progress">
+                <div style="width:82%"></div>
+            </div>
+
+            <div class="project-bottom">
+
+                <span>
+                    82%
+                </span>
+
+                <span class="green">
+                    On track
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="big-project">
+
+            <div class="big-project-icon">
+                M
+            </div>
+
+            <h3>
+                Mobile Banking UI
+            </h3>
+
+            <p>
+                Responsive banking dashboard designed for
+                secure and intuitive mobile experiences.
+            </p>
+
+            <div class="project-meta">
+
+                <span>
+                    7 / 11 Tasks
+                </span>
+
+                <span>
+                    Sep 08
+                </span>
+
+            </div>
+
+            <div class="progress">
+                <div style="width:64%"></div>
+            </div>
+
+            <div class="project-bottom">
+
+                <span>
+                    64%
+                </span>
+
+                <span class="green">
+                    In progress
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="big-project">
+
+            <div class="big-project-icon">
+                A
+            </div>
+
+            <h3>
+                API Documentation
+            </h3>
+
+            <p>
+                Developer-friendly REST API documentation
+                with examples and endpoint references.
+            </p>
+
+            <div class="project-meta">
+
+                <span>
+                    4 / 9 Tasks
+                </span>
+
+                <span>
+                    Sep 14
+                </span>
+
+            </div>
+
+            <div class="progress">
+                <div style="width:45%"></div>
+            </div>
+
+            <div class="project-bottom">
+
+                <span>
+                    45%
+                </span>
+
+                <span class="green">
+                    In progress
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="big-project">
+
+            <div class="big-project-icon">
+                W
+            </div>
+
+            <h3>
+                Developer Website
+            </h3>
+
+            <p>
+                Technical blog and resource platform for
+                developers and students.
+            </p>
+
+            <div class="project-meta">
+
+                <span>
+                    5 / 10 Tasks
+                </span>
+
+                <span>
+                    Sep 20
+                </span>
+
+            </div>
+
+            <div class="progress">
+                <div style="width:50%"></div>
+            </div>
+
+            <div class="project-bottom">
+
+                <span>
+                    50%
+                </span>
+
+                <span class="green">
+                    In progress
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CALENDAR PAGE
+===================================================== -->
+
+<section id="calendar" class="page">
+
+    <div class="page-heading">
+
+        <div>
+
+            <h2>
+                Calendar
+            </h2>
+
+            <p>
+                Plan deadlines, meetings and development tasks.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="calendar-card">
+
+        <div class="calendar-header">
+
+            <h3 id="calendarMonth">
+                August 2026
+            </h3>
+
+            <div class="calendar-buttons">
+
+                <button onclick="previousMonth()">
+                    ←
+                </button>
+
+                <button onclick="todayMonth()">
+                    Today
+                </button>
+
+                <button onclick="nextMonth()">
+                    →
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="calendar-grid"
+             id="calendarGrid">
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <span>
+        DevFlow Dashboard
+    </span>
+
+    <span>
+        Innovation Hacks • Full Stack Development Internship
+    </span>
+
+</footer>
+
+
+</main>
+
+</div>
+
+
+<!-- =====================================================
+     ADD TASK MODAL
+===================================================== -->
+
+<div class="modal"
+     id="taskModal">
+
+    <div class="modal-box">
+
+        <h2>
+            Create New Task
+        </h2>
+
+        <input
+            id="newTaskName"
+            placeholder="Task name">
+
+
+        <input
+            id="newTaskProject"
+            placeholder="Project name">
+
+
+        <select id="newTaskPriority">
+
+            <option value="High">
+                High Priority
+            </option>
+
+            <option value="Medium">
+                Medium Priority
+            </option>
+
+            <option value="Low">
+                Low Priority
+            </option>
+
+        </select>
+
+
+        <input
+            id="newTaskDue"
+            placeholder="Due date">
+
+
+        <div class="modal-actions">
+
+            <button class="secondary-btn"
+                    onclick="closeTaskModal()">
+                Cancel
+            </button>
+
+            <button class="primary-btn"
+                    onclick="createTask()">
+                Create Task
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   TASK DATA
+========================================================= */
+
+let tasks = [
+
+    {
+        id:1,
+        name:"Review dashboard wireframes",
+        project:"Portfolio Website",
+        priority:"High",
+        due:"Today",
+        status:"completed"
+    },
+
+    {
+        id:2,
+        name:"Build responsive navigation",
+        project:"Portfolio Website",
+        priority:"High",
+        due:"Today",
+        status:"pending"
+    },
+
+    {
+        id:3,
+        name:"Create API documentation",
+        project:"API Documentation",
+        priority:"Medium",
+        due:"Tomorrow",
+        status:"pending"
+    },
+
+    {
+        id:4,
+        name:"Test mobile breakpoints",
+        project:"Mobile Banking UI",
+        priority:"Medium",
+        due:"Sep 01",
+        status:"pending"
+    },
+
+    {
+        id:5,
+        name:"Update project README",
+        project:"API Documentation",
+        priority:"Low",
+        due:"Sep 03",
+        status:"completed"
+    }
+
+];
+
+
+let currentFilter = "all";
+
+
+/* =========================================================
+   PAGE NAVIGATION
+========================================================= */
+
+function showPage(page,button){
+
+    document.querySelectorAll(".page")
+        .forEach(function(section){
+
+            section.classList.remove("active-page");
+
+        });
+
+
+    document.getElementById(page)
+        .classList.add("active-page");
+
+
+    document.querySelectorAll(".nav-btn")
+        .forEach(function(btn){
+
+            btn.classList.remove("active");
+
+        });
+
+
+    if(button){
+        button.classList.add("active");
+    }
+
+
+    let titles = {
+
+        dashboard:"Dashboard",
+
+        tasks:"My Tasks",
+
+        projects:"Projects",
+
+        calendar:"Calendar"
+
+    };
+
+
+    document.getElementById("pageTitle")
+        .textContent = titles[page];
+
+
+    if(page === "tasks"){
+        renderTasks();
+    }
+
+
+    if(page === "calendar"){
+        renderCalendar();
+    }
+
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =========================================================
+   RENDER DASHBOARD TASKS
+========================================================= */
+
+function renderDashboardTasks(){
+
+    let container =
+        document.getElementById("dashboardTasks");
+
+
+    container.innerHTML = "";
+
+
+    tasks.forEach(function(task){
+
+        let row = createTaskHTML(task);
+
+        container.innerHTML += row;
+
+    });
+
+}
+
+
+/* =========================================================
+   CREATE TASK HTML
+========================================================= */
+
+function createTaskHTML(task){
+
+    let checked =
+        task.status === "completed"
+        ? "checked"
+        : "";
+
+    let completed =
+        task.status === "completed"
+        ? "completed"
+        : "";
+
+    let statusClass =
+        task.status === "completed"
+        ? "done"
+        : "pending";
+
+    let statusText =
+        task.status === "completed"
+        ? "Completed"
+        : "In progress";
+
+
+    return `
+
+        <div class="task">
+
+            <button
+                class="checkbox ${checked}"
+                onclick="toggleTask(${task.id})">
+
+                ${task.status === "completed" ? "✓" : ""}
+
+            </button>
+
+
+            <div class="task-name">
+
+                <strong class="${completed}">
+                    ${task.name}
+                </strong>
+
+            </div>
+
+
+            <span class="task-project">
+                ${task.project}
+            </span>
+
+
+            <span class="priority ${task.priority.toLowerCase()}">
+                ${task.priority}
+            </span>
+
+
+            <span class="task-due">
+                ${task.due}
+            </span>
+
+
+            <span class="status ${statusClass}">
+                ${statusText}
+            </span>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================================
+   RENDER FULL TASK PAGE
+========================================================= */
+
+function renderTasks(){
+
+    let container =
+        document.getElementById("fullTaskList");
+
+
+    let search =
+        document.getElementById("taskSearch")
+        ?.value
+        .toLowerCase() || "";
+
+
+    let filtered = tasks.filter(function(task){
+
+        let matchesFilter =
+            currentFilter === "all" ||
+            task.status === currentFilter;
+
+
+        let matchesSearch =
+            task.name
+                .toLowerCase()
+                .includes(search);
+
+
+        return matchesFilter && matchesSearch;
+
+    });
+
+
+    container.innerHTML = "";
+
+
+    if(filtered.length === 0){
+
+        container.innerHTML = `
+
+            <div style="
+                padding:50px;
+                text-align:center;
+                color:#929aaa;
+            ">
+
+                <h3>No tasks found</h3>
+
+                <p style="margin-top:7px;font-size:10px;">
+                    Try another search or create a new task.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    filtered.forEach(function(task){
+
+        container.innerHTML += `
+
+            <div class="task-row">
+
+                <button
+                    class="checkbox ${
+                        task.status === "completed"
+                        ? "checked"
+                        : ""
+                    }"
+                    onclick="toggleTask(${task.id})">
+
+                    ${
+                        task.status === "completed"
+                        ? "✓"
+                        : ""
+                    }
+
+                </button>
+
+
+                <div>
+
+                    <div class="task-title ${
+                        task.status === "completed"
+                        ? "completed"
+                        : ""
+                    }">
+
+                        ${task.name}
+
+                    </div>
+
+                    <div class="task-sub">
+
+                        ${task.project}
+
+                    </div>
+
+                </div>
+
+
+                <span class="priority ${task.priority.toLowerCase()}">
+
+                    ${task.priority}
+
+                </span>
+
+
+                <span class="task-due">
+
+                    ${task.due}
+
+                </span>
+
+
+                <span class="status ${
+                    task.status === "completed"
+                    ? "done"
+                    : "pending"
+                }">
+
+                    ${
+                        task.status === "completed"
+                        ? "Completed"
+                        : "In progress"
+                    }
+
+                </span>
+
+
+                <button
+                    class="delete-btn"
+                    onclick="deleteTask(${task.id})">
+
+                    Delete
+
+                </button>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+/* =========================================================
+   TOGGLE TASK
+========================================================= */
+
+function toggleTask(id){
+
+    let task =
+        tasks.find(function(item){
+
+            return item.id === id;
+
+        });
+
+
+    if(!task){
+        return;
+    }
+
+
+    task.status =
+        task.status === "completed"
+        ? "pending"
+        : "completed";
+
+
+    updateStatistics();
+
+    renderDashboardTasks();
+
+    renderTasks();
+
+}
+
+
+/* =========================================================
+   UPDATE STATISTICS
+========================================================= */
+
+function updateStatistics(){
+
+    let total = tasks.length;
+
+
+    let completed =
+        tasks.filter(function(task){
+
+            return task.status === "completed";
+
+        }).length;
+
+
+    let pending =
+        total - completed;
+
+
+    document.getElementById("totalTasks")
+        .textContent = total;
+
+
+    document.getElementById("completedTasks")
+        .textContent = completed;
+
+
+    document.getElementById("pendingTasks")
+        .textContent = pending;
+
+}
+
+
+/* =========================================================
+   FILTER
+========================================================= */
+
+function setFilter(type,button){
+
+    currentFilter = type;
+
+
+    document.querySelectorAll(".filter")
+        .forEach(function(btn){
+
+            btn.classList.remove("active");
+
+        });
+
+
+    button.classList.add("active");
+
+
+    renderTasks();
+
+}
+
+
+/* =========================================================
+   DELETE TASK
+========================================================= */
+
+function deleteTask(id){
+
+    let confirmed =
+        confirm("Delete this task?");
+
+
+    if(!confirmed){
+        return;
+    }
+
+
+    tasks =
+        tasks.filter(function(task){
+
+            return task.id !== id;
+
+        });
+
+
+    updateStatistics();
+
+    renderTasks();
+
+    renderDashboardTasks();
+
+}
+
+
+/* =========================================================
+   ADD TASK MODAL
+========================================================= */
+
+function openTaskModal(){
+
+    document.getElementById("taskModal")
+        .style.display = "flex";
+
+}
+
+
+function closeTaskModal(){
+
+    document.getElementById("taskModal")
+        .style.display = "none";
+
+}
+
+
+/* =========================================================
+   CREATE TASK
+========================================================= */
+
+function createTask(){
+
+    let name =
+        document.getElementById("newTaskName")
+        .value
+        .trim();
+
+
+    let project =
+        document.getElementById("newTaskProject")
+        .value
+        .trim();
+
+
+    let priority =
+        document.getElementById("newTaskPriority")
+        .value;
+
+
+    let due =
+        document.getElementById("newTaskDue")
+        .value
+        .trim();
+
+
+    if(!name){
+
+        alert("Please enter a task name.");
+
+        return;
+
+    }
+
+
+    tasks.push({
+
+        id:Date.now(),
+
+        name:name,
+
+        project:project || "General",
+
+        priority:priority,
+
+        due:due || "No deadline",
+
+        status:"pending"
+
+    });
+
+
+    document.getElementById("newTaskName")
+        .value = "";
+
+
+    document.getElementById("newTaskProject")
+        .value = "";
+
+
+    document.getElementById("newTaskDue")
+        .value = "";
+
+
+    closeTaskModal();
+
+
+    updateStatistics();
+
+    renderTasks();
+
+    renderDashboardTasks();
+
+
+    alert("Task created successfully!");
+
+
+}
+
+
+/* =========================================================
+   GLOBAL SEARCH
+========================================================= */
+
+function globalSearch(){
+
+    let value =
+        document.getElementById("globalSearch")
+        .value
+        .toLowerCase();
+
+
+    if(!value){
+        return;
+    }
+
+
+    let found =
+        tasks.some(function(task){
+
+            return task.name
+                .toLowerCase()
+                .includes(value);
+
+        });
+
+
+    if(found){
+
+        showPage(
+            "tasks",
+            document.querySelectorAll(".nav-btn")[1]
+        );
+
+
+        document.getElementById("taskSearch")
+            .value = value;
+
+
+        renderTasks();
+
+    }
+
+}
+
+
+/* =========================================================
+   NOTIFICATION
+========================================================= */
+
+function showNotification(){
+
+    alert(
+
+        "🔔 Notifications\n\n" +
+
+        "• 3 tasks need your attention.\n" +
+
+        "• Portfolio Website is 82% complete.\n" +
+
+        "• You have a deadline today."
+
+    );
+
+}
+
+
+/* =========================================================
+   FOCUS MODE
+========================================================= */
+
+let focusTime = 25 * 60;
+
+let focusInterval;
+
+
+function startFocus(){
+
+    clearInterval(focusInterval);
+
+
+    let minutes = 25;
+
+    let seconds = 0;
+
+
+    alert(
+        "⚡ Focus Mode Started!\n\n" +
+        "Your 25-minute focus session has started."
+    );
+
+
+    focusInterval =
+        setInterval(function(){
+
+            if(seconds === 0){
+
+                if(minutes === 0){
+
+                    clearInterval(focusInterval);
+
+                    alert(
+                        "🎉 Focus session completed!"
+                    );
+
+                    return;
+
+                }
+
+                minutes--;
+
+                seconds = 59;
+
+            }else{
+
+                seconds--;
+
+            }
+
+        },1000);
+
+}
+
+
+/* =========================================================
+   SETTINGS
+========================================================= */
+
+function showSettings(){
+
+    alert(
+
+        "⚙ DevFlow Settings\n\n" +
+
+        "Account: Nayana\n" +
+
+        "Role: Developer\n" +
+
+        "Theme: Light\n" +
+
+        "Notifications: Enabled"
+
+    );
+
+}
+
+
+/* =========================================================
+   ADD PROJECT
+========================================================= */
+
+function addProject(){
+
+    let name =
+        prompt("Enter new project name:");
+
+
+    if(!name){
+        return;
+    }
+
+
+    alert(
+        "Project '" +
+        name +
+        "' created successfully!"
+    );
+
+}
+
+
+/* =========================================================
+   CALENDAR
+========================================================= */
+
+let calendarDate =
+    new Date(2026,7,1);
+
+
+/* =========================================================
+   RENDER CALENDAR
+========================================================= */
+
+function renderCalendar(){
+
+    let grid =
+        document.getElementById("calendarGrid");
+
+
+    let title =
+        document.getElementById("calendarMonth");
+
+
+    let year =
+        calendarDate.getFullYear();
+
+
+    let month =
+        calendarDate.getMonth();
+
+
+    let monthName =
+        calendarDate.toLocaleString(
+            "default",
+            {
+                month:"long"
+            }
+        );
+
+
+    title.textContent =
+        monthName + " " + year;
+
+
+    grid.innerHTML = "";
+
+
+    let days =
+        [
+            "Sun",
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat"
+        ];
+
+
+    days.forEach(function(day){
+
+        grid.innerHTML += `
+
+            <div class="day-name">
+                ${day}
+            </div>
+
+        `;
+
+    });
+
+
+    let firstDay =
+        new Date(year,month,1)
+        .getDay();
+
+
+    let totalDays =
+        new Date(year,month + 1,0)
+        .getDate();
+
+
+    for(let i=0;i<firstDay;i++){
+
+        grid.innerHTML += `
+            <div></div>
+        `;
+
+    }
+
+
+    for(let day=1;day<=totalDays;day++){
+
+        let event = "";
+
+
+        if(day === 24 &&
+           month === 7 &&
+           year === 2026){
+
+            event =
+                `<div class="event">
+                    Build navigation
+                 </div>`;
+
+        }
+
+
+        if(day === 1 &&
+           month === 8 &&
+           year === 2026){
+
+            event =
+                `<div class="event">
+                    Mobile testing
+                 </div>`;
+
+        }
+
+
+        if(day === 2 &&
+           month === 8 &&
+           year === 2026){
+
+            event =
+                `<div class="event">
+                    Portfolio deadline
+                 </div>`;
+
+        }
+
+
+        let todayClass =
+            day === 24 &&
+            month === 7 &&
+            year === 2026
+            ? "today"
+            : "";
+
+
+        grid.innerHTML += `
+
+            <div class="calendar-day ${todayClass}">
+
+                <div class="day-number">
+                    ${day}
+                </div>
+
+                ${event}
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+/* =========================================================
+   CALENDAR CONTROLS
+========================================================= */
+
+function previousMonth(){
+
+    calendarDate.setMonth(
+        calendarDate.getMonth() - 1
+    );
+
+    renderCalendar();
+
+}
+
+
+function nextMonth(){
+
+    calendarDate.setMonth(
+        calendarDate.getMonth() + 1
+    );
+
+    renderCalendar();
+
+}
+
+
+function todayMonth(){
+
+    calendarDate =
+        new Date(2026,7,1);
+
+    renderCalendar();
+
+}
+
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+updateStatistics();
+
+renderDashboardTasks();
+
+renderTasks();
+
+renderCalendar();
+
+</script>
+
+</body>
+</html>
